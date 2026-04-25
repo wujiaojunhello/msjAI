@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>肥鹅美食街 - 活动编辑器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- SheetJS for Excel operations -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>🎮 活动编辑器</h1>
+                <p>肥鹅美食街配置工具</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <h3>📊 全局配置</h3>
+                    <ul>
+                        <li><a href="#" data-module="activityInfo" class="nav-link">活动类型定义</a></li>
+                        <li><a href="#" data-module="activity" class="nav-link">活动实例配置</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>🏃 进度型活动</h3>
+                    <ul>
+                        <li><a href="#" data-module="collection" class="nav-link active">🔥 收藏冲刺</a></li>
+                        <li><a href="#" data-module="chessBoard7" class="nav-link">🎲 进度棋盘</a></li>
+                        <li><a href="#" data-module="gymSprint" class="nav-link">🚣 漂流冲刺</a></li>
+                        <li><a href="#" data-module="weekTask" class="nav-link">📅 周任务</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>🏆 比赛型活动</h3>
+                    <ul>
+                        <li><a href="#" data-module="weightRace" class="nav-link">⚖️ 负重比赛</a></li>
+                        <li><a href="#" data-module="OneVsOne" class="nav-link">⚔️ 1v1对决</a></li>
+                        <li><a href="#" data-module="fireRank" class="nav-link">🔥 火焰排行</a></li>
+                        <li><a href="#" data-module="floatRace" class="nav-link">☁️ 浮空岛</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>🎁 礼包型活动</h3>
+                    <ul>
+                        <li><a href="#" data-module="newbieGift" class="nav-link">👶 新手礼包</a></li>
+                        <li><a href="#" data-module="WaterfallGift" class="nav-link">💧 瀑布礼包</a></li>
+                        <li><a href="#" data-module="energyGift" class="nav-link">⚡ 能量礼物</a></li>
+                        <li><a href="#" data-module="drawerGift" class="nav-link">🗄️ 抽屉礼包</a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-primary" id="btn-import">
+                    📂 导入配置
+                </button>
+                <button class="btn btn-success" id="btn-export">
+                    💾 导出配置
+                </button>
+                <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+            </div>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部工具栏 -->
+            <header class="toolbar">
+                <div class="toolbar-left">
+                    <h2 id="current-module-title">收藏冲刺活动配置</h2>
+                    <span class="module-tag" id="current-module-tag">collection</span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-secondary" id="btn-validate">
+                        ✅ 校验配置
+                    </button>
+                    <button class="btn btn-primary" id="btn-save">
+                        💾 保存更改
+                    </button>
+                </div>
+            </header>
+            
+            <!-- 消息提示区 -->
+            <div id="message-area"></div>
+            
+            <!-- 配置编辑区 -->
+            <div class="editor-container" id="editor-container">
+                <!-- 动态加载模块内容 -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- 奖励编辑器弹窗 -->
+    <div class="modal" id="reward-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎁 配置奖励</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="reward-editor" id="reward-editor">
+                    <!-- 动态生成奖励编辑表单 -->
+                </div>
+                <button class="btn btn-secondary" id="btn-add-reward">
+                    ➕ 添加奖励
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-cancel-reward">取消</button>
+                <button class="btn btn-primary" id="btn-confirm-reward">确认</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 校验结果弹窗 -->
+    <div class="modal" id="validation-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>✅ 配置校验结果</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="validation-results"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-close-validation">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/components/rewardEditor.js"></script>
+    <script src="js/components/validator.js"></script>
+    <script src="js/modules/collection.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
